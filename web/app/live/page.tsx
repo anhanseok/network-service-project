@@ -3,6 +3,7 @@
 // 공개 화면: 로그인 없이 칸 상태와 오늘 투입 수만 보여 준다 (시연·시민용).
 // 테이블은 관리자만 읽을 수 있어서, DB 함수 public_status 로 필요한 값만 받는다 (supabase/public_status.sql).
 // 사진·확신도·판정 수정·수거 완료 버튼은 없다.
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import {
@@ -54,7 +55,7 @@ export default function LivePage() {
           <span className="grid size-8 place-items-center rounded-md border border-ok/40 bg-ok/10 text-ok">♻</span>
           AI 분리수거함
         </h1>
-        <a href="/login" className="text-sm text-dim hover:text-accent">관리자 로그인</a>
+        <Link href="/" className="text-sm text-dim hover:text-accent">관리자 화면</Link>
       </header>
 
       {error && !data && (

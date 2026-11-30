@@ -24,7 +24,11 @@ export async function updateSession(request: NextRequest) {
   const onLogin = request.nextUrl.pathname.startsWith("/login");
   const onPublic = request.nextUrl.pathname.startsWith("/live"); // 공개 화면: 로그인 없이
 
-  if (!user && !onLogin && !onPublic) {
+  // 임시(2026-11-30, 네트워크서비스 평가용): 로그인 없이 관리자 화면을 연다.
+  // DB 권한은 supabase/demo_open.sql. 되돌릴 때는 false + demo_close.sql
+  const DEMO_OPEN = true;
+
+  if (!DEMO_OPEN && !user && !onLogin && !onPublic) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);

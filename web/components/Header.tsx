@@ -67,18 +67,24 @@ export default function Header() {
         </nav>
         <div className="ml-auto flex items-center gap-4">
           <Clock />
-          <Link href="/account" className="hidden text-sm text-muted hover:text-ink md:block">
-            관리자 <b className="font-medium text-ink">{email}</b>
-          </Link>
-          <Link href="/account" className="whitespace-nowrap text-sm text-muted hover:text-ink md:hidden">
-            설정
-          </Link>
-          <button
-            onClick={logout}
-            className="whitespace-nowrap rounded-md border border-line px-3 py-1.5 text-sm text-muted hover:border-muted hover:text-ink"
-          >
-            로그아웃
-          </button>
+          {email ? (
+            <>
+              <Link href="/account" className="hidden text-sm text-muted hover:text-ink md:block">
+                관리자 <b className="font-medium text-ink">{email}</b>
+              </Link>
+              <Link href="/account" className="whitespace-nowrap text-sm text-muted hover:text-ink md:hidden">
+                설정
+              </Link>
+              <button
+                onClick={logout}
+                className="whitespace-nowrap rounded-md border border-line px-3 py-1.5 text-sm text-muted hover:border-muted hover:text-ink"
+              >
+                로그아웃
+              </button>
+            </>
+          ) : (
+            <span className="whitespace-nowrap text-sm text-muted">체험 모드 · 로그인 없음</span>
+          )}
         </div>
       </div>
     </header>

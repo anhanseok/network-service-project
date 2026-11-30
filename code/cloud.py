@@ -137,10 +137,18 @@ class Cloud:
         sent = 0
         for f in self.outbox_files():
             meta_path = os.path.join(self.outbox, f)
-            job = json.load(open(meta_path, encoding="utf-8"))
-            jpg = job.pop("jpeg_file", None)
-            if jpg:
-                job["jpeg"] = open(os.path.join(self.outbox, jpg), "rb").read()
+            try:
+                job = json.load(open(meta_path, encoding="utf-8"))
+                jpg = job.pop("jpeg_file", None)
+                if jpg:
+                    job["jpeg"] = open(os.path.join(self.outbox, jpg), "rb").read()
+            except (OSError, ValueError) as e:
+                # 전원이 꺼지며 반쯤 써진 파일 등: 옆 폴더로 치우고 다음 파일로
+                bad = os.path.join(self.outbox, "bad")
+                os.makedirs(bad, exist_ok=True)
+                os.replace(meta_path, os.path.join(bad, f))
+                print("깨진 보관함 파일을 bad/ 로 옮김:", f, e)
+                continue
             try:
                 self.send(job)
             except Exception as e:

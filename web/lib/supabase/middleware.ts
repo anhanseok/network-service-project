@@ -33,7 +33,9 @@ export async function updateSession(request: NextRequest) {
     url.pathname = "/login";
     return NextResponse.redirect(url);
   }
-  if (user && onLogin) {
+  // 로그인 해제 중에는 로그인·계정 화면도 대시보드로 보낸다
+  const onAccount = request.nextUrl.pathname.startsWith("/account");
+  if ((DEMO_OPEN && (onLogin || onAccount)) || (user && onLogin)) {
     const url = request.nextUrl.clone();
     url.pathname = "/";
     return NextResponse.redirect(url);
